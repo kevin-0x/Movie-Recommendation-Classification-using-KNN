@@ -7,14 +7,10 @@ from sklearn.preprocessing import LabelEncoder, StandardScaler
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
 
-# ==========================================================
-#           MOVIE RECOMMENDATION (BEGINNER KNN PROJECT)
-# ==========================================================
 
-# Load Dataset
+
 df = pd.read_csv("movies.csv")
 
-# ---------------------- DATA OVERVIEW ----------------------
 
 print("\nFirst 5 Rows")
 print(df.head())
@@ -37,19 +33,19 @@ df.info()
 print("\nStatistical Summary")
 print(df.describe(include="all"))
 
-# ------------------ MISSING VALUES -------------------------
+
 
 print("\nMissing Values")
 print(df.isnull().sum())
 
 df.dropna(inplace=True)
 
-# ------------------ DUPLICATE VALUES -----------------------
+
 
 print("\nDuplicate Rows:", df.duplicated().sum())
 df.drop_duplicates(inplace=True)
 
-# ---------------- ENCODE CATEGORICAL DATA ------------------
+
 
 gender_encoder = LabelEncoder()
 genre_encoder = LabelEncoder()
@@ -59,36 +55,31 @@ df["Gender"] = gender_encoder.fit_transform(df["Gender"])
 df["Genre"] = genre_encoder.fit_transform(df["Genre"])
 df["Like"] = like_encoder.fit_transform(df["Like"])
 
-# ---------------------- FEATURES ---------------------------
 
 X = df.drop("Like", axis=1)
 y = df["Like"]
 
-# ------------------ TRAIN TEST SPLIT -----------------------
+
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.20, random_state=42
 )
 
-# -------------------- FEATURE SCALING ----------------------
+
 
 scaler = StandardScaler()
 X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
-# --------------------- BUILD MODEL -------------------------
 
 model = KNeighborsClassifier(n_neighbors=5)
 
-# --------------------- TRAIN MODEL -------------------------
 
 model.fit(X_train, y_train)
 
-# ---------------------- PREDICTION -------------------------
 
 y_pred = model.predict(X_test)
 
-# ---------------------- EVALUATION -------------------------
 
 accuracy = accuracy_score(y_test, y_pred)
 
@@ -101,7 +92,7 @@ print(confusion_matrix(y_test, y_pred))
 print("\nClassification Report")
 print(classification_report(y_test, y_pred))
 
-# --------------- DIFFERENT K VALUES ------------------------
+
 
 print("\nAccuracy for Different K Values")
 for k in range(1, 11):
@@ -111,7 +102,7 @@ for k in range(1, 11):
     acc = accuracy_score(y_test, pred)
     print(f"K = {k:<2} Accuracy = {acc:.2f}")
 
-# --------------------- VISUALIZATION -----------------------
+
 
 plt.figure(figsize=(5,4))
 df["Like"].value_counts().plot(kind="bar")
@@ -137,7 +128,7 @@ plt.ylabel("Frequency")
 plt.tight_layout()
 plt.show()
 
-# ---------------- USER PREDICTION --------------------------
+
 
 print("\nEnter New User Details")
 
@@ -165,4 +156,3 @@ if prediction[0] == 1:
 else:
     print("\nResult: Movie Not Recommended")
 
-print("\nProject Completed Successfully!")
